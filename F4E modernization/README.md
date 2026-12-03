@@ -9,6 +9,23 @@
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
 - [SHA-256 checksums](SHA256-1.4.0.txt)
 
+## Installer compatibility update (1.4.0)
+
+The release version remains 1.4.0. The revised installer has build ID
+**8d2be17ebef8**. It can upgrade the earlier 1.4.0 build directly.
+
+Exterior-model changes no longer block avionics installation or upgrades.
+Recognized compatible models keep their existing AIM-120B connectors. Unknown
+models are left untouched and use native station connectors; only the optional
+15 cm AIM-120B placement correction is skipped. Restoration also preserves
+later exterior replacements and does not recreate removed legacy LOD files.
+No other mod is required.
+
+Offline validation covers clean installation, upgrades from 1.3.4 and the
+earlier 1.4.0 build, repeated installation, exact restoration, and generic
+unknown-model cases without other mods. Unrelated cockpit conflicts remain
+protected.
+
 ## Changes in 1.4.0
 
 - Added separate radar elevation up/down bindings and an optional elevation axis in the pilot and WSO controls.

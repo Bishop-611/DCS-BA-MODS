@@ -41,13 +41,20 @@ or replace, including all seven exterior models and any custom bindings.
 Save backups outside DCS and Saved Games. If an exact search does not match
 once, stop and check the game build and existing cockpit modifications.
 
-2. PREPARE THE SEVEN MODELS
+2. PREPARE THE MODELS
 Open Patch-Models.html locally in a desktop browser. Select HB_F-4E.edm and
 HB_F-4E_Lod1.edm through HB_F-4E_Lod6.edm from
 DCS_ROOT/CoreMods/aircraft/F-4E/Shapes.
 Download all seven verified replacements into a separate folder. Verify that
 downloads retain the exact filenames, then copy them into Shapes. The patcher
 reads your local originals and does not send them anywhere.
+
+If another exterior mod is installed, do not overwrite its models. The installer
+recognizes the supported combined exterior variant and preserves its connectors.
+For unknown models, the installer keeps the models and uses native AIM-120B
+station connectors without the optional 15 cm correction. Prefer the installer
+for this case. In a manual installation without patched custom connectors, set
+SavedGames/Scripts/F4ModernAvionics/AMRAAM/model-config.lua to: return false
 
 3. COPY PACKAGE FILES
 Back up DCS_ROOT/Mods/aircraft/F-4E/fxo/DSCG.fxo. Copy DCS into DCS_ROOT
