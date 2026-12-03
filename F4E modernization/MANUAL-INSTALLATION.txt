@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.3.4 - Manual Installation
+F4E Modern Avionics 1.4.0 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.32.30490.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -11,6 +11,28 @@ Start DCS once if your profile has not been created yet, then exit DCS.
 With the display source on RADAR, select A/G and AGM-88 to show the HARM page.
 Multiple stations can be preselected. The HARM page follows the active store.
 All radar pages use sharp vector graphics. TV uses the original video pages and TV processing.
+
+RADAR ELEVATION CONTROLS
+Under F4E Modern Avionics in the pilot or WSO controls, assign:
+- Radar Antenna Elevation Up / Down (hold to adjust at 20 degrees per second)
+- Radar Antenna Elevation (optional axis, -20 to +20 degrees)
+No default keyboard or joystick bindings are assigned. These controls adjust
+ordinary A/A search. ACM and target capture retain their own scan steering;
+STT continues native tracking. Search resumes at the last selected elevation.
+The scan center is limited to -20 to +20 degrees; the +/-20 degree scan
+half-height therefore stays inside the -40 to +40 degree search envelope.
+The horizontal scope scale is -40 to +40 degrees. The left elevation scale is
+-40 to +40 degrees. Its left-side > cue is the commanded scan center. Its
+right-side < cue reads the native search antenna direction; there is no moving angle number.
+The fixed azimuth numbers remain above the plot. The bottom scale uses the
+same native direction, with one actual
+antenna pointer and no commanded-center pointer. Radar strokes and cursor
+strokes are twice as thick; text sizes and cursor cadence are unchanged. Actual
+search cues are hidden during STT, with radar power off, or if the native
+read interface is unavailable. An elevation beyond the scale pins the cue
+to the corresponding endpoint; actual-angle numbers are not displayed.
+The read-only adapter adds no scanning, background process, or network link.
+The radar display, elevation controls and ramp-start behavior were confirmed in local in-game testing.
 
 1. BEFORE INSTALLING
 Close DCS. Restore any installer-managed edition and remove older manual
@@ -73,3 +95,41 @@ created by this installation and is now empty. Remove
 Scripts/F4ModernAvionics and Mods/tech/F4ModernAvionicsRwrResources from PROFILE
 if added by this package. DCS repair can restore original game files if you
 lose the game-file backups.
+
+1.4.0: Search/acquisition scan angles use aircraft body axes. The retired
+center binding is removed; up/down and optional axis bindings keep their IDs.
+Native STT stabilization is retained. Real antenna cues still use measured data.
+
+The A/A scope and shared cursor are shifted slightly left together.
+Search/acquisition disables the native combined and individual stabilization
+switches; STT retains stabilization. In-game confirmation remains required.
+
+1.4.0: Contact display updates at 60 Hz; measured antenna indications
+and cursor updates run at 120 Hz. This does not change physical scan speed.
+Normal search is 80 degrees wide and 40 degrees high around its selected
+center. ACM is 40 degrees wide and 40 degrees high, with a 10 NM lock limit.
+The right-hand distance scale and range pointer are removed. Selected range
+and target range information elsewhere remain available.
+
+Distance and closure readouts are now on the right with approximately 50%
+heavier stroke coverage, using the same font size. The right distance scale
+remains removed. Refresh rates remain antenna/cursor 120 Hz, contacts 60 Hz.
+
+The right-hand readouts stack RNG above nautical-mile distance, then VC above
+closure speed in knots. Titles and numbers share their valid-data visibility.
+ACM forces a zero-degree scan center and ignores elevation keys/axis until exit.
+
+1.4.0: Small horizontal spacing adjustment only: scope and cursor slightly
+right, stacked RNG/VC readouts slightly left. All radar behavior is unchanged.
+
+COLD-START RADAR POWER
+Use the existing rear-seat Radar Power controls. OFF/TEST/STBY do not scan;
+OPER/EMER enable the new radar with A/A mode and RADAR display selected.
+Mouse detents and existing rear-seat keyboard/joystick power bindings control
+the new radar. The original transmitter stays disabled. Cold-start display
+initialization now waits for native panel values instead of freezing zeros.
+The accepted 1.3.10 display/scan milestone is otherwise unchanged.
+
+DIGITAL RADAR DISPLAY: BRT and CONTR adjust all digital radar symbols together. SCALE does not dim digital text separately. Native TV controls retain their existing behavior.
+
+Existing WSO radar power bindings are migrated by the installer. For manual updates, use WSO-INPUT-BINDING-MAP.tsv to preserve existing key and axis assignments.

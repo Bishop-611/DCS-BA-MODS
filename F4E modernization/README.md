@@ -2,36 +2,45 @@
 
 [All projects](../README.md)
 
-**Current version: 1.3.4** for the Heatblur F-4E. The reference build is **DCS 2.9.32.30490**.
+**Current version: 1.4.0** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
 
-- [Windows installer](F4E-Modern-Avionics-1.3.4.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.3.4-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.0.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.0-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.3.4.txt)
+- [SHA-256 checksums](SHA256-1.4.0.txt)
 
-## Changes in 1.3.4
+## Changes in 1.4.0
 
-- Calibrated the pitch ladder and flight-path marker to the native HUD optical scale. The zero-degree line represents the local horizontal, and the flight-path marker follows ground-relative velocity.
-- Preserved the real flight-path direction in all HUD modes. A direction outside the original combiner's field of view remains clipped by the glass.
-- Matched the CCIP and CCRP connecting cues to the calibrated flight-path marker while retaining the existing ballistic calculations.
-- Reduced repeated DLZ marker allocation while preserving the displayed positions, line style and range scale.
-- Updated AGM-88 release compatibility for the reference DCS build and retained the selected-target frame correction.
-- Removed temporary validation traces. The existing HUD update rate and calculation caches are retained.
+- Added separate radar elevation up/down bindings and an optional elevation axis in the pilot and WSO controls.
+- Normal search covers 80 degrees horizontally and 40 degrees vertically. The adjustable elevation center is limited to -20 to +20 degrees, keeping the complete scan inside the -40 to +40 degree vertical envelope.
+- ACM search is centered on the nose, covers 40 by 40 degrees and acquires targets within 10 NM. Manual elevation adjustment is disabled in ACM; leaving ACM restores the previous search center.
+- Added separate commanded-elevation and measured-antenna cues, fixed angle scales, a bottom azimuth indication and stacked RNG/VC readouts.
+- Improved radar line and cursor visibility. Antenna indications and cursor update at 120 Hz; contact display updates at 60 Hz, subject to the game's frame rate.
+- Fixed ramp-start display initialization and radar power control. BRT/CONTR now adjust all digital radar symbols together; zero auxiliary brightness settings no longer hide text, grid lines or the cursor.
+- Preserved existing WSO radar-power key and axis assignments during installer upgrades.
+- The installer now recognizes and backs up a known leftover RWR resource entry instead of blocking installation. Unrecognized modifications are left untouched.
+- Removed temporary diagnostic traces and retained cached parameter writes and inactive-mode checks.
+
+The calibrated HUD, CCIP/CCRP, AIM-120B, AGM-88 and RWR features are retained. AIM-120B and AIM-7 must not be carried together.
 
 ## Windows installer
 
-Exit DCS. Run the installer, select your DCS World folder and active Saved Games profile, and choose **Install**. Existing installer-managed installations can use the same folders and choose **Install** to upgrade. Use **Check status** to verify the installation or **Restore** to uninstall. Keep the installer-managed backups. Undo manual modifications before switching from a manual installation.
+Exit DCS. Run the installer, select your DCS World folder and active Saved Games profile, and choose **Install**. Existing installer-managed installations can use the same folders and choose **Install** to upgrade. Use **Check status** to verify or **Restore** to uninstall. Keep the installer-managed backups.
+
+Restore other manual cockpit modifications before switching to the installer. A recognized leftover F4ModernAvionicsRwrResources entry is handled automatically and backed up.
 
 Compatibility checks apply to the F-4E files used by the mod; the DCS version number alone does not block installation.
 
 ## Manual installation
 
-Extract the ZIP and follow the manual installation guide. Use File Explorer, a text editor, and the offline browser tool for the seven F-4E model patches. Keep backups outside the game directory.
+Extract the ZIP and follow the included guide. Keep backups outside the game directory. Use the supplied input-binding maps when updating existing custom controls.
 
-For the HARM page, select **A/G**, **AGM-88**, and the **RADAR** display source. Multiple stations may be preselected; the page follows the active store. **NWS** cycles emitters. TV retains the original video pages.
+For the HARM page, select **A/G**, **AGM-88**, and the **RADAR** display source. Multiple stations may be preselected; the page follows the active store. **NWS** cycles emitters. TV retains the original video pages and controls.
 
-The small original HUD glass still limits the visible flight-path direction, including during landing. **ON SPEED** appears only with HUD **STBY** and the landing gear fully down.
+The original HUD glass limits the visible flight-path direction. **ON SPEED** appears only with HUD **STBY** and the landing gear fully down.
 
-The HUD changes were checked offline for projection and display geometry. Local AGM-88 tests confirmed releases with and without a selected emitter; multiplayer guidance has not been verified for this release. These changes do not claim to remove the first-load time of the official F-4E module.
+## Validation
+
+The radar display, elevation controls, power controls and ramp-start behavior were confirmed in local in-game testing. Offline checks covered fresh installation, upgrade from 1.3.4, repeated installation, restoration, preserved user bindings and known leftover resources. These checks do not establish multiplayer guidance behavior or guarantee a particular mission-loading time.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
