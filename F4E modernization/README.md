@@ -2,17 +2,22 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.0** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
+**Current version: 1.4.1** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.0.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.0-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.1.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.1-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.0.txt)
+- [SHA-256 checksums](SHA256-1.4.1.txt)
 
-## Installer compatibility update (1.4.0)
+## Changes in 1.4.1
 
-The release version remains 1.4.0. The revised installer has build ID
-**8d2be17ebef8**. It can upgrade the earlier 1.4.0 build directly.
+- HUD heading and heading tape now use magnetic heading to match the HSI, without an M or T suffix.
+- Altitude is displayed in 10 ft increments and vertical speed in 10 ft/min increments.
+- HUD updates remain at 60 Hz. Flight-path and weapon calculations retain full-precision inputs and true-heading geometry.
+
+## Installation compatibility
+
+Existing installer-managed 1.4.0 installations can upgrade directly to 1.4.1.
 
 Exterior-model changes no longer block avionics installation or upgrades.
 Recognized compatible models keep their existing AIM-120B connectors. Unknown
@@ -26,7 +31,7 @@ earlier 1.4.0 build, repeated installation, exact restoration, and generic
 unknown-model cases without other mods. Unrelated cockpit conflicts remain
 protected.
 
-## Changes in 1.4.0
+## Radar improvements retained from 1.4.0
 
 - Added separate radar elevation up/down bindings and an optional elevation axis in the pilot and WSO controls.
 - Normal search covers 80 degrees horizontally and 40 degrees vertically. The adjustable elevation center is limited to -20 to +20 degrees, keeping the complete scan inside the -40 to +40 degree vertical envelope.
@@ -58,6 +63,6 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-The radar display, elevation controls, power controls and ramp-start behavior were confirmed in local in-game testing. Offline checks covered fresh installation, upgrade from 1.3.4, repeated installation, restoration, preserved user bindings and known leftover resources. These checks do not establish multiplayer guidance behavior or guarantee a particular mission-loading time.
+The radar display, elevation controls, power controls and ramp-start behavior were confirmed in local in-game testing. Offline checks covered fresh installation, upgrades from 1.3.4 and 1.4.0, repeated installation, restoration, preserved user bindings and known leftover resources. HUD checks also covered magnetic-heading wraparound, signed readout rounding, unchanged flight-path geometry and cached parameter writes. These checks do not establish multiplayer guidance behavior or guarantee a particular mission-loading time.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
