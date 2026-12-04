@@ -1,2 +1,0 @@
-665dd6064c8ecc3b86182e9409655d7b5bc8d57667d4a29f6583224e5636addb  F4E-Modern-Avionics-1.4.1.exe
-f134125ba8c2a6cef175dc59da5238805e607cd5c0f3f7f4eac8cc34e156faf4  F4E-Modern-Avionics-1.4.1-Pure-Manual.zip

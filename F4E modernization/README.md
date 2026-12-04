@@ -2,22 +2,25 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.1** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
+**Current version: 1.4.2** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.1.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.1-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.2.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.2-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.1.txt)
+- [SHA-256 checksums](SHA256-1.4.2.txt)
 
-## Changes in 1.4.1
+## Changes in 1.4.2
 
-- HUD heading and heading tape now use magnetic heading to match the HSI, without an M or T suffix.
-- Altitude is displayed in 10 ft increments and vertical speed in 10 ft/min increments.
-- HUD updates remain at 60 Hz. Flight-path and weapon calculations retain full-precision inputs and true-heading geometry.
+- Added short, unlabeled pitch-ladder marks at 2.5-degree intervals, retaining the calibrated horizon and major pitch marks.
+- Confirmed hostile A/A contacts use a diamond; friendly and unknown contacts use a square. Removed the FRIEND/FOE/UKN text above the contact.
+- Target range remains below the contact as a number in nautical miles, without an NM suffix.
+- Added compact selected-weapon codes such as 9M, 7M, AB, HARM, MAVD, MK82 and GB12. The lower-left window shows only the weapon code; CCIP/CCRP remains centered at the bottom.
+- Replaced dynamic weapon-text formatting with fixed labels selected by a numeric parameter, addressing a cockpit text-renderer crash in the earlier local 1.4.2 build.
+- Retained 60 Hz HUD updates, cached parameter writes, magnetic heading and 10-unit altitude and vertical-speed readouts. Weapon labels reuse the existing ownship data feed.
 
 ## Installation compatibility
 
-Existing installer-managed 1.4.0 installations can upgrade directly to 1.4.1.
+Existing installer-managed 1.4.0 and 1.4.1 installations can upgrade directly to 1.4.2. Earlier local 1.4.2 builds can also be replaced by choosing Install again.
 
 Exterior-model changes no longer block avionics installation or upgrades.
 Recognized compatible models keep their existing AIM-120B connectors. Unknown
@@ -63,6 +66,8 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-The radar display, elevation controls, power controls and ramp-start behavior were confirmed in local in-game testing. Offline checks covered fresh installation, upgrades from 1.3.4 and 1.4.0, repeated installation, restoration, preserved user bindings and known leftover resources. HUD checks also covered magnetic-heading wraparound, signed readout rounding, unchanged flight-path geometry and cached parameter writes. These checks do not establish multiplayer guidance behavior or guarantee a particular mission-loading time.
+Offline checks for this build covered clean installation, upgrade from 1.4.1, installed-file parity, restoration, all weapon-label selectors, safe empty startup, target-shape gates, pitch-ladder geometry and full HUD updates. The installer retains the previously checked compatibility handling for older installations and changed exterior models.
+
+The earlier radar, power and ramp-start improvements were confirmed in local in-game testing. The latest weapon-text crash fix has passed offline regression checks; its in-game retest remains pending. Offline tests do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)

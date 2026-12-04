@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.4.1 - Manual Installation
+F4E Modern Avionics 1.4.2 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.32.30490.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -17,6 +17,19 @@ The heading number and tape use magnetic heading, with no M/T suffix. Altitude i
 in 10 ft increments and vertical speed in 10 ft/min increments. HUD updates
 remain at 60 Hz; flight-path and weapon calculations retain true heading and
 full-precision sensor values.
+
+HUD SYMBOLOGY
+Confirmed hostile A/A contacts use a diamond; other contacts use a square.
+The former FRIEND/FOE/UKN text above the contact is removed. Range remains below
+as a number in nautical miles, without an NM suffix.
+Short unlabeled pitch marks are spaced every 2.5 degrees between the major rungs.
+The left-side weapon window uses compact codes such as 9M, 7M, AB, HARM,
+MAVD, MK82 and GB12. CCIP/CCRP remains centered at the bottom of the HUD,
+The lower-left window shows only the weapon code; no MRM, SRM, DGFT or
+other mode text is drawn there.
+F-4-only stores use abbreviated labels adapted to this compact style.
+Weapon names reuse the existing ownship export feed; unavailable data is not
+presented as a specific store. This does not change weapon release or guidance.
 
 RADAR ELEVATION CONTROLS
 Under F4E Modern Avionics in the pilot or WSO controls, assign:
@@ -109,7 +122,7 @@ Scripts/F4ModernAvionics and Mods/tech/F4ModernAvionicsRwrResources from PROFILE
 if added by this package. DCS repair can restore original game files if you
 lose the game-file backups.
 
-1.4.1: Search/acquisition scan angles use aircraft body axes. The retired
+1.4.2: Search/acquisition scan angles use aircraft body axes. The retired
 center binding is removed; up/down and optional axis bindings keep their IDs.
 Native STT stabilization is retained. Real antenna cues still use measured data.
 
@@ -117,7 +130,7 @@ The A/A scope and shared cursor are shifted slightly left together.
 Search/acquisition disables the native combined and individual stabilization
 switches; STT retains stabilization. In-game confirmation remains required.
 
-1.4.1: Contact display updates at 60 Hz; measured antenna indications
+1.4.2: Contact display updates at 60 Hz; measured antenna indications
 and cursor updates run at 120 Hz. This does not change physical scan speed.
 Normal search is 80 degrees wide and 40 degrees high around its selected
 center. ACM is 40 degrees wide and 40 degrees high, with a 10 NM lock limit.
@@ -132,7 +145,7 @@ The right-hand readouts stack RNG above nautical-mile distance, then VC above
 closure speed in knots. Titles and numbers share their valid-data visibility.
 ACM forces a zero-degree scan center and ignores elevation keys/axis until exit.
 
-1.4.1: Small horizontal spacing adjustment only: scope and cursor slightly
+1.4.2: Small horizontal spacing adjustment only: scope and cursor slightly
 right, stacked RNG/VC readouts slightly left. All radar behavior is unchanged.
 
 COLD-START RADAR POWER
