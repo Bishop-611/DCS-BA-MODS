@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.4.2 - Manual Installation
+F4E Modern Avionics 1.4.3 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.32.30490.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -13,7 +13,8 @@ Multiple stations can be preselected. The HARM page follows the active store.
 All radar pages use sharp vector graphics. TV uses the original video pages and TV processing.
 
 HUD READOUTS
-The heading number and tape use magnetic heading, with no M/T suffix. Altitude is displayed
+The magnetic heading tape and its caret are retained. The separate heading
+number above the tape is removed. The tape, labels and caret sit higher on the combiner. Altitude is displayed
 in 10 ft increments and vertical speed in 10 ft/min increments. HUD updates
 remain at 60 Hz; flight-path and weapon calculations retain true heading and
 full-precision sensor values.
@@ -122,7 +123,7 @@ Scripts/F4ModernAvionics and Mods/tech/F4ModernAvionicsRwrResources from PROFILE
 if added by this package. DCS repair can restore original game files if you
 lose the game-file backups.
 
-1.4.2: Search/acquisition scan angles use aircraft body axes. The retired
+1.4.3: Search/acquisition scan angles use aircraft body axes. The retired
 center binding is removed; up/down and optional axis bindings keep their IDs.
 Native STT stabilization is retained. Real antenna cues still use measured data.
 
@@ -130,7 +131,7 @@ The A/A scope and shared cursor are shifted slightly left together.
 Search/acquisition disables the native combined and individual stabilization
 switches; STT retains stabilization. In-game confirmation remains required.
 
-1.4.2: Contact display updates at 60 Hz; measured antenna indications
+1.4.3: Contact display updates at 60 Hz; measured antenna indications
 and cursor updates run at 120 Hz. This does not change physical scan speed.
 Normal search is 80 degrees wide and 40 degrees high around its selected
 center. ACM is 40 degrees wide and 40 degrees high, with a 10 NM lock limit.
@@ -145,7 +146,7 @@ The right-hand readouts stack RNG above nautical-mile distance, then VC above
 closure speed in knots. Titles and numbers share their valid-data visibility.
 ACM forces a zero-degree scan center and ignores elevation keys/axis until exit.
 
-1.4.2: Small horizontal spacing adjustment only: scope and cursor slightly
+1.4.3: Small horizontal spacing adjustment only: scope and cursor slightly
 right, stacked RNG/VC readouts slightly left. All radar behavior is unchanged.
 
 COLD-START RADAR POWER

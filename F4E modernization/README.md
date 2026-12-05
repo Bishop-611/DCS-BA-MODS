@@ -2,14 +2,21 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.2** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
+**Current version: 1.4.3** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.2.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.2-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.3.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.3-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.2.txt)
+- [SHA-256 checksums](SHA256-1.4.3.txt)
 
-## Changes in 1.4.2
+## Changes in 1.4.3
+
+- Removed the separate heading number above the magnetic heading tape.
+- Refined the position of the heading tape, numbers and caret, and narrowed the visible span from +/-27 to +/-24 degrees. Font size and tick spacing are unchanged.
+- Moved the AOA, Mach, G, weapon-code and vertical-speed readouts slightly lower. These positions remain consistent across HUD modes.
+- Retained the calibrated flight-path vector and pitch ladder, 60 Hz HUD updates and existing radar and weapon behavior.
+
+## Retained from 1.4.2
 
 - Added short, unlabeled pitch-ladder marks at 2.5-degree intervals, retaining the calibrated horizon and major pitch marks.
 - Confirmed hostile A/A contacts use a diamond; friendly and unknown contacts use a square. Removed the FRIEND/FOE/UKN text above the contact.
@@ -20,7 +27,7 @@
 
 ## Installation compatibility
 
-Existing installer-managed 1.4.0 and 1.4.1 installations can upgrade directly to 1.4.2. Earlier local 1.4.2 builds can also be replaced by choosing Install again.
+Existing installer-managed 1.4.0, 1.4.1 and 1.4.2 installations can upgrade directly to 1.4.3. Earlier local 1.4.3 builds can also be replaced by choosing Install again.
 
 Exterior-model changes no longer block avionics installation or upgrades.
 Recognized compatible models keep their existing AIM-120B connectors. Unknown
@@ -66,8 +73,8 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-Offline checks for this build covered clean installation, upgrade from 1.4.1, installed-file parity, restoration, all weapon-label selectors, safe empty startup, target-shape gates, pitch-ladder geometry and full HUD updates. The installer retains the previously checked compatibility handling for older installations and changed exterior models.
+The final 1.4.3 package passed offline clean-install, upgrade-from-1.4.2, installed-file parity and restoration checks. HUD regression checks cover weapon-label selectors, safe empty startup, target-shape gates, pitch-ladder geometry and page controllers. Package contents and checksums were verified.
 
-The earlier radar, power and ramp-start improvements were confirmed in local in-game testing. The latest weapon-text crash fix has passed offline regression checks; its in-game retest remains pending. Offline tests do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
+The revised HUD layout was confirmed in local in-game testing. The installer retains the previously checked compatibility handling for older installations and changed exterior models. Offline checks do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
