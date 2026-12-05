@@ -11,6 +11,8 @@
 
 ## Changes in 1.4.3
 
+- Corrected DLZ limit-marker alignment by using the same optical scale as the vertical rail. The fix adds no display objects or update work.
+
 - Reduced duplicate HUD display objects from 936 to 624 while preserving the current layout, symbology and 60 Hz updates.
 - Removed an unsupported HUD controller call without changing the fixed-reference crosshair position.
 - Verified fresh installation, replacement of the earlier 1.4.3 build, and restoration in isolated offline tests. Actual mission-loading time depends on DCS and has not been measured for this revision.
@@ -78,6 +80,6 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 The final 1.4.3 package passed offline clean-install, upgrade-from-1.4.2, installed-file parity and restoration checks. HUD regression checks cover weapon-label selectors, safe empty startup, target-shape gates, pitch-ladder geometry and page controllers. Package contents and checksums were verified.
 
-The revised HUD layout was confirmed in local in-game testing. The installer retains the previously checked compatibility handling for older installations and changed exterior models. Offline checks do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
+The revised HUD layout was confirmed in local in-game testing before the latest DLZ correction. The DLZ correction passed offline alignment checks across five optical scales; in-game confirmation is pending. The installer retains the previously checked compatibility handling for older installations and changed exterior models. Offline checks do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
