@@ -11,6 +11,9 @@
 
 ## Changes in 1.4.3
 
+- Reduced duplicate HUD display objects from 936 to 624 while preserving the current layout, symbology and 60 Hz updates.
+- Removed an unsupported HUD controller call without changing the fixed-reference crosshair position.
+- Verified fresh installation, replacement of the earlier 1.4.3 build, and restoration in isolated offline tests. Actual mission-loading time depends on DCS and has not been measured for this revision.
 - Removed the separate heading number above the magnetic heading tape.
 - Refined the position of the heading tape, numbers and caret, and narrowed the visible span from +/-27 to +/-24 degrees. Font size and tick spacing are unchanged.
 - Moved the AOA, Mach, G, weapon-code and vertical-speed readouts slightly lower. These positions remain consistent across HUD modes.

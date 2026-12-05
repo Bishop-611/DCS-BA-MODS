@@ -19,6 +19,10 @@ in 10 ft increments and vertical speed in 10 ft/min increments. HUD updates
 remain at 60 Hz; flight-path and weapon calculations retain true heading and
 full-precision sensor values.
 
+HUD INITIALIZATION
+This build reduces duplicate DLZ markers and weapon-label control nodes.
+Existing geometry, fonts, layout and 60 Hz HUD updates are retained.
+
 HUD SYMBOLOGY
 Confirmed hostile A/A contacts use a diamond; other contacts use a square.
 The former FRIEND/FOE/UKN text above the contact is removed. Range remains below
