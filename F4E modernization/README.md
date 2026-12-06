@@ -2,14 +2,21 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.3** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
+**Current version: 1.4.4** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.3.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.3-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.4.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.4-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.3.txt)
+- [SHA-256 checksums](SHA256-1.4.4.txt)
 
-## Changes in 1.4.3
+## Changes in 1.4.4
+
+- Addressed a HARM initialization issue that could cause crashes.
+- Added separate installation options for Radar + AMRAAM and HUD + CCIP/CCRP. RWR and HARM remain included by default.
+- Added pilot CW/CCW bindings for the WSO radar power knob.
+- Updated the installer build to help reduce antivirus false positives. Some antivirus software may still flag it.
+
+## Retained from 1.4.3
 
 - Corrected DLZ limit-marker alignment by using the same optical scale as the vertical rail. The fix adds no display objects or update work.
 
@@ -32,7 +39,7 @@
 
 ## Installation compatibility
 
-Existing installer-managed 1.4.0, 1.4.1 and 1.4.2 installations can upgrade directly to 1.4.3. Earlier local 1.4.3 builds can also be replaced by choosing Install again.
+Existing installer-managed installations can upgrade by selecting the same folders and choosing **Apply selection**. Version 1.4.4 also checks installed runtime files and repairs missing or changed files instead of treating every repeated installation as already complete. Documented manual Export entries are adopted without adding duplicate loaders; unrelated hooks and restoration backups are preserved.
 
 Exterior-model changes no longer block avionics installation or upgrades.
 Recognized compatible models keep their existing AIM-120B connectors. Unknown
@@ -62,15 +69,23 @@ The calibrated HUD, CCIP/CCRP, AIM-120B, AGM-88 and RWR features are retained. A
 
 ## Windows installer
 
-Exit DCS. Run the installer, select your DCS World folder and active Saved Games profile, and choose **Install**. Existing installer-managed installations can use the same folders and choose **Install** to upgrade. Use **Check status** to verify or **Restore** to uninstall. Keep the installer-managed backups.
+Exit DCS. Run the installer and select your DCS World folder and active Saved Games profile. Choose either or both upgrades, then click **Apply selection**:
 
-Restore other manual cockpit modifications before switching to the installer. A recognized leftover F4ModernAvionicsRwrResources entry is handled automatically and backed up.
+- **Radar improvement + AMRAAM** includes the upgraded radar, AIM-120B and its radar bindings, including pilot radar-power CW/CCW. Turning this option off restores native radar controls.
+- **HUD improvement + CCIP / CCRP** includes the modern HUD and its ground-attack calculations.
+- **Modern RWR and AGM-88 HARM** are included with every selection.
+
+Changing the selection restores disabled components and installs enabled ones. **Check status** verifies installed files; **Restore all** removes all managed components. Keep the installer-managed backups.
+
+The modern HUD without the radar upgrade retains flight and ground-attack features, but does not display upgraded-radar air-to-air target cues. HARM HUD cues require the HUD option; HARM screen and weapon support remain included.
+
+Restore manually modified cockpit files before switching to the installer. Known leftover resource entries and the documented manual Export block are recognized and backed up; unrelated modifications remain protected.
 
 Compatibility checks apply to the F-4E files used by the mod; the DCS version number alone does not block installation.
 
 ## Manual installation
 
-Extract the ZIP and follow the included guide. Keep backups outside the game directory. Use the supplied input-binding maps when updating existing custom controls.
+The manual ZIP installs the complete feature set; it has no component-selection step. Extract the ZIP and follow the included guide. Keep backups outside the game directory. Use the supplied input-binding maps when updating existing custom controls.
 
 For the HARM page, select **A/G**, **AGM-88**, and the **RADAR** display source. Multiple stations may be preselected; the page follows the active store. **NWS** cycles emitters. TV retains the original video pages and controls.
 
@@ -78,8 +93,10 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-The final 1.4.3 package passed offline clean-install, upgrade-from-1.4.2, installed-file parity and restoration checks. HUD regression checks cover weapon-label selectors, safe empty startup, target-shape gates, pitch-ladder geometry and page controllers. Package contents and checksums were verified.
+Offline checks cover all four component combinations, selection changes, upgrade from the published 1.4.3 package, damaged-runtime repair, manual Export migration and exact restoration. UI interaction, Lua syntax, package hashes and privacy checks passed. The game files are not modified by these isolated checks.
 
-The revised HUD layout was confirmed in local in-game testing before the latest DLZ correction. The DLZ correction passed offline alignment checks across five optical scales; in-game confirmation is pending. The installer retains the previously checked compatibility handling for older installations and changed exterior models. Offline checks do not measure actual rendering performance, establish multiplayer guidance behavior or guarantee mission-loading time.
+The HARM startup change addresses an initialization path found in a crash dump; in-game confirmation is still pending. Offline tests do not guarantee mission-loading time or establish multiplayer guidance behavior.
+
+The final EXE was built with the standard Microsoft C# compiler, without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)

@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.4.3 - Manual Installation
+F4E Modern Avionics 1.4.4 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.32.30490.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -127,7 +127,7 @@ Scripts/F4ModernAvionics and Mods/tech/F4ModernAvionicsRwrResources from PROFILE
 if added by this package. DCS repair can restore original game files if you
 lose the game-file backups.
 
-1.4.3: Search/acquisition scan angles use aircraft body axes. The retired
+1.4.4: Search/acquisition scan angles use aircraft body axes. The retired
 center binding is removed; up/down and optional axis bindings keep their IDs.
 Native STT stabilization is retained. Real antenna cues still use measured data.
 
@@ -135,7 +135,7 @@ The A/A scope and shared cursor are shifted slightly left together.
 Search/acquisition disables the native combined and individual stabilization
 switches; STT retains stabilization. In-game confirmation remains required.
 
-1.4.3: Contact display updates at 60 Hz; measured antenna indications
+1.4.4: Contact display updates at 60 Hz; measured antenna indications
 and cursor updates run at 120 Hz. This does not change physical scan speed.
 Normal search is 80 degrees wide and 40 degrees high around its selected
 center. ACM is 40 degrees wide and 40 degrees high, with a 10 NM lock limit.
@@ -150,7 +150,7 @@ The right-hand readouts stack RNG above nautical-mile distance, then VC above
 closure speed in knots. Titles and numbers share their valid-data visibility.
 ACM forces a zero-degree scan center and ignores elevation keys/axis until exit.
 
-1.4.3: Small horizontal spacing adjustment only: scope and cursor slightly
+1.4.4: Small horizontal spacing adjustment only: scope and cursor slightly
 right, stacked RNG/VC readouts slightly left. All radar behavior is unchanged.
 
 COLD-START RADAR POWER
@@ -164,3 +164,20 @@ The accepted 1.3.10 display/scan milestone is otherwise unchanged.
 DIGITAL RADAR DISPLAY: BRT and CONTR adjust all digital radar symbols together. SCALE does not dim digital text separately. Native TV controls retain their existing behavior.
 
 Existing WSO radar power bindings are migrated by the installer. For manual updates, use WSO-INPUT-BINDING-MAP.tsv to preserve existing key and axis assignments.
+
+PILOT RADAR POWER CONTROLS
+Radar Power - [CW] and Radar Power - [CCW] are available in the pilot
+keyboard and joystick control settings, under Radar Power (WSO). They turn
+the same power knob one detent at a time. No extra pilot power detents,
+cycle command or power axis are added. Rear cockpit bindings are unchanged.
+For a cold start, turn the knob to Operation after supplying electrical power.
+
+INSTALLER MIGRATION
+When moving from this manual edition to the installer, restore the manually
+modified game files first. The installer recognizes the documented Export
+block and replaces it with one managed entry, preserving unrelated hooks.
+Installer Restore returns the original Export file, including that manual
+block. Remove it yourself if the manual edition is no longer wanted.
+
+FULL INSTALLATION
+This manual edition installs the complete feature set. It has no component-selection step.
