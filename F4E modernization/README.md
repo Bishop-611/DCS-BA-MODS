@@ -11,6 +11,8 @@
 
 ## Changes in 1.4.4
 
+- Fixed Export.lua restore and upgrade failures caused by harmless formatting changes. Recognized duplicate installer hooks are removed while preserving unrelated export code.
+
 - Addressed a HARM initialization issue that could cause crashes.
 - Added separate installation options for Radar + AMRAAM and HUD + CCIP/CCRP. RWR and HARM remain included by default.
 - Added pilot CW/CCW bindings for the WSO radar power knob.
@@ -38,6 +40,8 @@
 - Retained 60 Hz HUD updates, cached parameter writes, magnetic heading and 10-unit altitude and vertical-speed readouts. Weapon labels reuse the existing ownship data feed.
 
 ## Installation compatibility
+
+The refreshed 1.4.4 installer can replace the earlier 1.4.4 build directly. Export.lua restoration tolerates line-ending and whitespace changes and removes duplicate hooks that match the installation receipt. Other plugins are preserved; unrecognized hooks are not silently deleted.
 
 Existing installer-managed installations can upgrade by selecting the same folders and choosing **Apply selection**. Version 1.4.4 also checks installed runtime files and repairs missing or changed files instead of treating every repeated installation as already complete. Documented manual Export entries are adopted without adding duplicate loaders; unrelated hooks and restoration backups are preserved.
 
