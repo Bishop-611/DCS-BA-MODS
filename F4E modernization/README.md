@@ -11,6 +11,9 @@
 
 ## Changes in 1.4.4
 
+- Fixed installation and restoration when switching between symbolic links, directory junctions and their actual locations. Existing linked-path installation records and component choices are recognized.
+- Path resolution uses a precompiled installer helper. No runtime compilation is needed, and game runtime files are unchanged.
+
 - Fixed Export.lua restore and upgrade failures caused by harmless formatting changes. Recognized duplicate installer hooks are removed while preserving unrelated export code.
 
 - Addressed a HARM initialization issue that could cause crashes.
@@ -40,6 +43,8 @@
 - Retained 60 Hz HUD updates, cached parameter writes, magnetic heading and 10-unit altitude and vertical-speed readouts. Weapon labels reuse the existing ownship data feed.
 
 ## Installation compatibility
+
+Both the linked Saved Games folder and its actual location can now be selected. The installer resolves them to the same directory and locates earlier installation records. Conflicting records are preserved rather than guessed or overwritten.
 
 The refreshed 1.4.4 installer can replace the earlier 1.4.4 build directly. Export.lua restoration tolerates line-ending and whitespace changes and removes duplicate hooks that match the installation receipt. Other plugins are preserved; unrecognized hooks are not silently deleted.
 
