@@ -2,14 +2,76 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.4** for the Heatblur F-4E. Reference build: **DCS 2.9.32.30490**.
+**Current version: 1.4.5** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.4.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.4-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.5.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.5-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.4.txt)
+- [SHA-256 checksums](SHA256-1.4.5.txt)
 
-## Changes in 1.4.4
+## Changes in 1.4.5
+
+- Updated AIM-120B and AGM-88 compatibility for DCS 2.9.33.31054.1.
+- Fixed Export.lua upgrade/restore failures involving quoted paths, pcall wrappers, inline comments and equivalent linked paths.
+- Removes verified leftover loaders from earlier installations while preserving other plugins and user comments.
+- Added the in-game controls and operating guide below. Existing feature selections, displays and controls are retained.
+## In-game controls and operation
+
+Use the **F-4E Pilot** controls menu. Most functions reuse the original F-4 bindings; bind the named actions below to your keyboard or HOTAS. A hold means approximately **0.6 seconds or longer**. Radar controls require the Radar + AMRAAM option; CCIP/CCRP controls require the HUD option.
+
+### Bindings
+
+| Control name / search term | Action |
+| --- | --- |
+| **Cage Button** | In normal A/A search, tap to cycle **5 / 10 / 25 / 50 NM**. Hold to enter or leave **ACM**. |
+| **Nose Gear Steering / Auto Acquisition Button** (**NWS**) | In A/A search, lock the return under the cursor; press again to unlock. In ACM, unlock and reacquire the nearest eligible return within **10 NM**. In A/G, hold to switch **CCIP / CCRP**; tap in CCRP to designate or cancel the ground point. On the active HARM page, press to cycle emitters instead. |
+| **[WSO] Antenna Hand Control Slew - Left / Right / Up / Down** | Move the radar cursor. In CCRP with a designated point, move that ground point. The existing fast/slow variants are retained. |
+| **[WSO] Antenna Hand Control Slew X / Y** | The same cursor/CCRP-point control using the original axis bindings under **Axis Commands**. |
+| **Radar Antenna Elevation Up / Down** | Adjust the search elevation center. Find these under **F4E Modern Avionics**. |
+| **Radar Antenna Elevation** | Optional elevation axis under **Axis Commands**. |
+| **Radar Power - [CW] / [CCW]** | Move the WSO radar power knob from the pilot seat. Find these under **Radar Power (WSO)**. |
+| **Flight Stick Trigger (Gun, Missiles)** | Original A/A gun/missile trigger; AIM-120B uses the full trigger stage, as with AIM-7. |
+| **Bomb Release Button** | Original A/G release control. Hold through the release cue in CCRP; also used to launch AGM-88. |
+
+The elevation center is adjustable from **-20 to +20 degrees** in normal search. ACM fixes the center at **0 degrees** and disables manual elevation adjustment. Leaving ACM restores the previous search elevation.
+
+### Radar and A/A weapons
+
+1. After a cold start, power the aircraft, set the radar power knob to **OPR/OPER** using the WSO knob or the pilot CW/CCW bindings, select HUD **A/A**, and select the **RADAR** display source.
+2. Adjust screen **BRT/CONTR** as needed. Move the cursor with the original HCU controls. Tap **Cage** for range; use the elevation bindings to move the search volume.
+3. Press **NWS** over a contact to enter **STT**. IFF interrogation is automatic after lock. Press NWS again to return to search.
+4. Hold **Cage** for ACM: automatic acquisition within **10 NM**, with a scan extending **20 degrees left/right and up/down**. Press NWS to break lock and reacquire the nearest eligible contact. Hold Cage again to leave ACM.
+5. For AIM-120B, use the normal **RADAR missile selection**, arm the aircraft and fire with the **full trigger stage**. **Do not carry AIM-120B and AIM-7 together.**
+
+Radar readouts: **RNG** is target range in NM; **VC** is closure rate in knots. The left cues show commanded and measured antenna elevation; the bottom cue shows azimuth. The HUD uses a diamond for an identified hostile A/A contact and a square for other contacts. The number below it is range in NM.
+
+### CCIP and CCRP
+
+1. Select HUD **A/G**, the desired A/G weapon and armed station(s). For bombs, use **DIRECT + BOMBS**, with the normal Master Arm, fuze, quantity and interval settings.
+2. Hold **NWS** to switch between **CCIP** and **CCRP**. The current mode is shown at the bottom center of the HUD. TV-guided and anti-radiation weapons do not use this CCIP/CCRP workflow.
+3. In **CCIP**, place the computed impact marker on the intended point and use the normal weapon-release control. When no eligible non-gun store is selected, the A/G fallback is the gun solution. CCIP calculations are limited to **12,000 ft AGL**.
+4. In **CCRP**, aim the fixed reference at the ground point and tap **NWS** to designate it. The HUD keeps a ground-point marker; use the original HCU buttons or axes to adjust it. Tap NWS again to cancel. Switching CCIP/CCRP clears the point; switching A/A/A/G retains the selected mode and point.
+5. Follow the steering cue and **hold Bomb Release before reaching the release point**. Keep holding as the moving release cue reaches the reference cue. The release countdown is time to the calculated release point. The normal Quantity/Interval controls govern a ripple; keep holding to let it complete.
+6. If you move the target point while holding release, release the button and press/hold it again. CCRP calculations are limited to **50,000 ft AGL**; initial ground designation is limited to **30 NM**.
+
+Laser-guided bombs use a ballistic release solution before laser guidance. Correct laser code, illumination and a suitable delivery remain necessary; CCIP/CCRP does not command the laser or replace the bomb seeker.
+
+### AGM-88 HARM
+
+1. Select HUD **A/G**, select **ARM / AGM-88** with the appropriate active station, and use the **RADAR** display source. The RWR must be powered for emitter selection.
+2. Press **NWS** to cycle the displayed emitter targets. Multiple stations may be preselected; the page follows the currently active weapon/station.
+3. The selected target has a box. **IN RNG** above it is the calculated range cue; **H-OFF** below it indicates handoff readiness. The HUD repeats the target cue when the modern HUD is enabled and target data is available.
+4. With Master Arm on, use **Bomb Release** to launch. **TV** retains the original Maverick/Pave Spike video pages and controls.
+
+Target-aware features require the relevant DCS export data. Multiplayer server export restrictions can limit them.
+
+### HUD, landing and RWR controls
+
+- The original HUD **OFF** and brightness controls operate the modern HUD. Weapon codes appear at lower left; CCIP/CCRP remains at bottom center in A/G.
+- Select HUD **STBY** for the landing presentation. **ON SPEED** is shown only in STBY with the landing gear fully down and the on-speed condition met. The glass still limits the visible flight-path direction.
+- Use the original RWR **DIM** control for brightness and **AUDIO** for alert volume.
+
+## Retained from 1.4.4
 
 - Fixed installation and restoration when switching between symbolic links, directory junctions and their actual locations. Existing linked-path installation records and component choices are recognized.
 - Path resolution uses a precompiled installer helper. No runtime compilation is needed, and game runtime files are unchanged.
@@ -46,7 +108,7 @@
 
 Both the linked Saved Games folder and its actual location can now be selected. The installer resolves them to the same directory and locates earlier installation records. Conflicting records are preserved rather than guessed or overwritten.
 
-The refreshed 1.4.4 installer can replace the earlier 1.4.4 build directly. Export.lua restoration tolerates line-ending and whitespace changes and removes duplicate hooks that match the installation receipt. Other plugins are preserved; unrecognized hooks are not silently deleted.
+The 1.4.5 installer can upgrade existing 1.4.4 installations directly. Export.lua recovery recognizes supported formatting changes and equivalent linked paths. Old loaders are removed only when intact installation records prove ownership. Other plugins and comments are preserved; unrecognized hooks are not silently deleted.
 
 Existing installer-managed installations can upgrade by selecting the same folders and choosing **Apply selection**. Version 1.4.4 also checks installed runtime files and repairs missing or changed files instead of treating every repeated installation as already complete. Documented manual Export entries are adopted without adding duplicate loaders; unrelated hooks and restoration backups are preserved.
 
@@ -104,7 +166,7 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 Offline checks cover all four component combinations, selection changes, upgrade from the published 1.4.3 package, damaged-runtime repair, manual Export migration and exact restoration. UI interaction, Lua syntax, package hashes and privacy checks passed. The game files are not modified by these isolated checks.
 
-The HARM startup change addresses an initialization path found in a crash dump; in-game confirmation is still pending. Offline tests do not guarantee mission-loading time or establish multiplayer guidance behavior.
+For 1.4.5, fresh installation, 1.4.4 upgrade, historical-loader cleanup, linked-path restoration and 22 Export.lua regression cases passed. The updated native missile bindings were checked against DCS 2.9.33.31054.1; in-game missile-release confirmation remains pending for this revision. Offline checks do not guarantee mission-loading time or establish multiplayer guidance behavior.
 
 The final EXE was built with the standard Microsoft C# compiler, without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
 

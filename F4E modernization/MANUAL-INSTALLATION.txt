@@ -1,6 +1,6 @@
-F4E Modern Avionics 1.4.4 - Manual Installation
+F4E Modern Avionics 1.4.5 - Manual Installation
 ================================================
-For a clean Heatblur F-4E installation. Reference build: DCS 2.9.32.30490.
+For a clean Heatblur F-4E installation. Reference build: DCS 2.9.33.31054.1.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
 offline. This edition creates no installer receipt.
 
