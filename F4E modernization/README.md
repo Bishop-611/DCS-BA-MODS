@@ -9,12 +9,16 @@
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
 - [SHA-256 checksums](SHA256-1.4.5.txt)
 
+**Installer revision: 7f36bf5cfeba.** If an earlier 1.4.5 installer reports an Export.lua conflict, download the installer again. The filename and version are unchanged; use the checksums above to identify this revision. The manual ZIP and in-game files are unchanged.
+
 ## Changes in 1.4.5
 
+- Fixed false Export.lua conflicts caused by comments and documentation strings mentioning F4 loader paths. Existing comments, strings and other plugins are preserved; Export.lua is not reset or cleared.
 - Updated AIM-120B and AGM-88 compatibility for DCS 2.9.33.31054.1.
 - Fixed Export.lua upgrade/restore failures involving quoted paths, pcall wrappers, inline comments and equivalent linked paths.
 - Removes verified leftover loaders from earlier installations while preserving other plugins and user comments.
 - Added the in-game controls and operating guide below. Existing feature selections, displays and controls are retained.
+
 ## In-game controls and operation
 
 Use the **F-4E Pilot** controls menu. Most functions reuse the original F-4 bindings; bind the named actions below to your keyboard or HOTAS. A hold means approximately **0.6 seconds or longer**. Radar controls require the Radar + AMRAAM option; CCIP/CCRP controls require the HUD option.
@@ -166,7 +170,7 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 Offline checks cover all four component combinations, selection changes, upgrade from the published 1.4.3 package, damaged-runtime repair, manual Export migration and exact restoration. UI interaction, Lua syntax, package hashes and privacy checks passed. The game files are not modified by these isolated checks.
 
-For 1.4.5, fresh installation, 1.4.4 upgrade, historical-loader cleanup, linked-path restoration and 22 Export.lua regression cases passed. The updated native missile bindings were checked against DCS 2.9.33.31054.1; in-game missile-release confirmation remains pending for this revision. Offline checks do not guarantee mission-loading time or establish multiplayer guidance behavior.
+For this 1.4.5 installer revision, 42 restoration cases, 12 fresh-install cases and 13 integration checks passed. The integration checks reproduce the earlier 1.4.5 false conflict, then verify a successful upgrade, exact preservation of comments/documentation and other plugin entries, linked-path restoration and clean installation. The updated native missile bindings were checked against DCS 2.9.33.31054.1; in-game missile-release confirmation remains pending for this revision. Offline checks do not guarantee mission-loading time or establish multiplayer guidance behavior.
 
 The final EXE was built with the standard Microsoft C# compiler, without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
 
