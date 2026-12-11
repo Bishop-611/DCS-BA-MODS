@@ -2,22 +2,19 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.5** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
+**Current version: 1.4.6** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.5.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.5-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.6.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.6-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.5.txt)
+- [SHA-256 checksums](SHA256-1.4.6.txt)
 
-**Installer revision: 7f36bf5cfeba.** If an earlier 1.4.5 installer reports an Export.lua conflict, download the installer again. The filename and version are unchanged; use the checksums above to identify this revision. The manual ZIP and in-game files are unchanged.
+## Changes in 1.4.6
 
-## Changes in 1.4.5
-
-- Fixed false Export.lua conflicts caused by comments and documentation strings mentioning F4 loader paths. Existing comments, strings and other plugins are preserved; Export.lua is not reset or cleared.
-- Updated AIM-120B and AGM-88 compatibility for DCS 2.9.33.31054.1.
-- Fixed Export.lua upgrade/restore failures involving quoted paths, pcall wrappers, inline comments and equivalent linked paths.
-- Removes verified leftover loaders from earlier installations while preserving other plugins and user comments.
-- Added the in-game controls and operating guide below. Existing feature selections, displays and controls are retained.
+- Added cockpit SHOOT cues for AIM-120B and AIM-7 using the upgraded radar and a fresh, target-matched range solution. Interlock remains OUT and is not a cue condition.
+- Removed the 7M / 120B weapon labels beneath the HUD DLZ, retaining its range and time information.
+- Reduced inactive SHOOT processing and deferred missile-model loading until the first valid radar lock. No additional native cockpit device or DLL is introduced.
+- Retained the Export.lua upgrade/restore fixes from 1.4.5, preserving other plugins and user comments.
 
 ## In-game controls and operation
 
@@ -68,6 +65,12 @@ Laser-guided bombs use a ballistic release solution before laser guidance. Corre
 4. With Master Arm on, use **Bomb Release** to launch. **TV** retains the original Maverick/Pave Spike video pages and controls.
 
 Target-aware features require the relevant DCS export data. Multiplayer server export restrictions can limit them.
+
+### SHOOT cue
+
+With the Radar + AMRAAM option installed, select a radar-guided missile in A/A and enable Master Arm. The existing cockpit SHOOT lamps indicate a fresh STT solution within the calculated minimum/maximum range. AIM-120 additionally requires a valid handoff; unassigned launches have no target-based SHOOT cue. AIM-7 uses its existing Sparrow range model. The cue also works with the modern HUD option disabled.
+
+The cue is based on the mod's approximate envelope, not a guarantee of guidance or a hit. Weapon release and the forced-OUT Interlock behavior are unchanged.
 
 ### HUD, landing and RWR controls
 
@@ -168,10 +171,10 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-Offline checks cover all four component combinations, selection changes, upgrade from the published 1.4.3 package, damaged-runtime repair, manual Export migration and exact restoration. UI interaction, Lua syntax, package hashes and privacy checks passed. The game files are not modified by these isolated checks.
+For 1.4.6, 73 logic/initialization checks and 25 isolated installation checks passed, including all four component combinations, upgrade, linked-path restoration and preservation of unrelated Export.lua content. Lua syntax, embedded payload hashes and privacy checks passed. Actual game files were not changed by these tests.
 
-For this 1.4.5 installer revision, 42 restoration cases, 12 fresh-install cases and 13 integration checks passed. The integration checks reproduce the earlier 1.4.5 false conflict, then verify a successful upgrade, exact preservation of comments/documentation and other plugin entries, linked-path restoration and clean installation. The updated native missile bindings were checked against DCS 2.9.33.31054.1; in-game missile-release confirmation remains pending for this revision. Offline checks do not guarantee mission-loading time or establish multiplayer guidance behavior.
+The AIM-120 cockpit lamp was confirmed working in game by the user. AIM-7 lamp confirmation remains pending. The deferred model loading reduces initialization work, but no F-4 mission-loading improvement has been measured for this release; offline checks do not establish multiplayer guidance behavior.
 
-The final EXE was built with the standard Microsoft C# compiler, without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
+The EXE uses the standard Microsoft C# compiler without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)

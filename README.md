@@ -5,10 +5,10 @@ DCS World and Heatblur F-4E mods by Bishop-611.
 | Project | Description | Download |
 | --- | --- | --- |
 | [FOX SENSE](FOX%20SENSE/README.md) | Situational-awareness overlay | [0.10.14](https://github.com/Bishop-611/DCS-BA-MODS/releases/tag/fox-sense-v0.10.14) |
-| [F4E Modern Avionics](F4E%20modernization/README.md) | Radar, HUD, CCIP/CCRP and RWR modernization | [1.4.5](F4E%20modernization/F4E-Modern-Avionics-1.4.5.exe) |
+| [F4E Modern Avionics](F4E%20modernization/README.md) | Radar, HUD, CCIP/CCRP and RWR modernization | [1.4.6](F4E%20modernization/F4E-Modern-Avionics-1.4.6.exe) |
 | [F4E-Niko WSO](F4E-Niko%20WSO/README.md) | Rear-seat character, voice, music and livery bundle | [v12.2](https://github.com/Bishop-611/DCS-BA-MODS/releases/tag/f4e-niko-wso-v12.2) |
 
-Modern Avionics 1.4.5 updates AIM-120B and AGM-88 compatibility for DCS 2.9.33.31054.1 and improves Export.lua upgrade/restoration handling. Installer and full manual packages are available.
+Modern Avionics 1.4.6 adds AIM-120B / AIM-7 SHOOT cues, simplifies the HUD DLZ labels and reduces inactive/initialization work. Installer and full manual packages are available.
 
 [In-game controls and operation](F4E%20modernization/README.md#in-game-controls-and-operation) - radar, ACM, CCIP/CCRP, HARM and landing HUD.
 

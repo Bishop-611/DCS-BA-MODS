@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.4.5 - Manual Installation
+F4E Modern Avionics 1.4.6 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.33.31054.1.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -11,6 +11,13 @@ Start DCS once if your profile has not been created yet, then exit DCS.
 With the display source on RADAR, select A/G and AGM-88 to show the HARM page.
 Multiple stations can be preselected. The HARM page follows the active store.
 All radar pages use sharp vector graphics. TV uses the original video pages and TV processing.
+
+SHOOT CUE
+AIM-120 and AIM-7 use the existing cockpit SHOOT lamps with a fresh matching
+STT range solution. Master Arm and the appropriate weapon selection are
+required; AIM-120 also requires a valid handoff. Unassigned AIM-120 launches
+have no target-based SHOOT cue. Interlock remains OUT and is not a cue condition.
+The 7M / 120B labels below the HUD DLZ are removed; range and time remain.
 
 HUD READOUTS
 The magnetic heading tape and its caret are retained. The separate heading
