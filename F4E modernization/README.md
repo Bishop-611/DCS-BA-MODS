@@ -11,6 +11,7 @@
 
 ## Changes in 1.4.7
 
+- Corrected the manual package aircraft-registration loader: it no longer calls unavailable `require` / `lfs` APIs. Existing manual users can apply the targeted update in the [manual guide](MANUAL-INSTALLATION.txt); the EXE is unchanged.
 - Matched HARM emitter identifiers to the RWR, including SA-22.
 - Improved selected HARM readability with a local opaque backing behind the identifier, box and status cues. Overlapping contacts remain rendered and available for NWS cycling.
 - Made **Restore all** restore every installer-managed file to its verified pre-install contents and existence, including recorded bindings, Export.lua and modified binary files. Later edits are backed up separately before replacement.
@@ -185,6 +186,8 @@ For the HARM page, select **A/G**, **AGM-88**, and the **RADAR** display source.
 The original HUD glass limits the visible flight-path direction. **ON SPEED** appears only with HUD **STBY** and the landing gear fully down.
 
 ## Validation
+
+The revised manual ZIP reproduces the reported `require`-nil failure with the previous loader and passes registration tests with both `require` and `lfs` absent, using either model-connector setting. All 119 packaged Lua files pass syntax checks. This correction has not yet been confirmed in game.
 
 For 1.4.7, 31 isolated installation checks passed, covering upgrades, all four component combinations, linked paths, exact restoration of all recorded files, edited bindings, missing originals and directory cleanup. Separate binary-restoration and damaged-backup safeguards passed. HARM identifier, selection, overlay-order, Lua syntax, embedded-payload hash and privacy checks passed. These tests did not modify the live game installation.
 

@@ -65,6 +65,24 @@ to the corresponding endpoint; actual-angle numbers are not displayed.
 The read-only adapter adds no scanning, background process, or network link.
 The radar display, elevation controls and ramp-start behavior were confirmed in local in-game testing.
 
+1.4.7 MANUAL REGISTRATION CORRECTION
+Earlier manual packages used require('lfs') while registering the aircraft.
+That API is unavailable in the aircraft database environment. The error
+"attempt to call global 'require' (a nil value)" can prevent F-4 registration,
+followed by "unit F-4E-45MC not found". The installer is unaffected by this fix.
+
+If updating an otherwise complete manual installation:
+- Close DCS and back up your current F-4E.lua and any existing store configuration.
+- Copy this package's DCS/CoreMods/aircraft/F-4E/Entry/F4ModernAvionics folder
+  into the corresponding DCS installation folder.
+- In CoreMods/aircraft/F-4E/Entry/F-4E.lua, replace the existing
+  F4_MANUAL_STORES_BEGIN through F4_MANUAL_STORES_END block and its following
+  add_aircraft(F4E) line with Merge-Snippets/aircraft-REPLACE-REGISTRATION.txt.
+  There must be one store-loading block followed by one add_aircraft(F4E).
+- If your previous AMRAAM/model-config.lua was set to return false, apply the
+  same setting to the new copy under CoreMods/aircraft/F-4E/Entry/F4ModernAvionics.
+- Restart DCS. No model re-patching or additional Export.lua entries are needed.
+
 1. BEFORE INSTALLING
 Close DCS. Restore any installer-managed edition and remove older manual
 F4E Modern Avionics edits before continuing. Back up every file you will edit
@@ -85,14 +103,18 @@ recognizes the supported combined exterior variant and preserves its connectors.
 For unknown models, the installer keeps the models and uses native AIM-120B
 station connectors without the optional 15 cm correction. Prefer the installer
 for this case. In a manual installation without patched custom connectors, set
-SavedGames/Scripts/F4ModernAvionics/AMRAAM/model-config.lua to: return false
+DCS_ROOT/CoreMods/aircraft/F-4E/Entry/F4ModernAvionics/AMRAAM/model-config.lua
+to: return false
 
 3. COPY PACKAGE FILES
 Back up DCS_ROOT/Mods/aircraft/F-4E/fxo/DSCG.fxo. Copy DCS into DCS_ROOT
 and SavedGames into PROFILE by merging their contents. The result must include PROFILE/Scripts/F4ModernAvionics and
 PROFILE/Mods/tech/F4ModernAvionicsRwrResources/entry.lua. Keep the Sounds
 folder next to entry.lua, including both its sdef and Effects subfolders.
-Game Lua paths are resolved from the active Saved Games profile.
+Cockpit, input and export paths resolve from the active Saved Games profile.
+Aircraft registration uses DCS-relative paths and does not need require or lfs.
+Also verify DCS_ROOT/CoreMods/aircraft/F-4E/Entry/F4ModernAvionics contains
+HARM/stores.lua, AMRAAM/stores.lua and AMRAAM/model-config.lua.
 
 4. EDIT THE COCKPIT
 In DCS_ROOT/Mods/aircraft/F-4E/Cockpit:
@@ -131,7 +153,8 @@ replacements and remove its appended blocks. Restore or reverse input ID
 changes. Remove the appended export block and remove Export.lua only if it was
 created by this installation and is now empty. Remove
 Scripts/F4ModernAvionics and Mods/tech/F4ModernAvionicsRwrResources from PROFILE
-if added by this package. DCS repair can restore original game files if you
+if added by this package. Also remove
+DCS_ROOT/CoreMods/aircraft/F-4E/Entry/F4ModernAvionics if added by this package. DCS repair can restore original game files if you
 lose the game-file backups.
 
 1.4.4: Search/acquisition scan angles use aircraft body axes. The retired
