@@ -2,14 +2,22 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.6** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
+**Current version: 1.4.7** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.6.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.6-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.7.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.7-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.6.txt)
+- [SHA-256 checksums](SHA256-1.4.7.txt)
 
-## Changes in 1.4.6
+## Changes in 1.4.7
+
+- Matched HARM emitter identifiers to the RWR, including SA-22.
+- Improved selected HARM readability with a local opaque backing behind the identifier, box and status cues. Overlapping contacts remain rendered and available for NWS cycling.
+- Made **Restore all** restore every installer-managed file to its verified pre-install contents and existence, including recorded bindings, Export.lua and modified binary files. Later edits are backed up separately before replacement.
+- Removed recorded installer-created empty directories during restoration while preserving unrelated files.
+- Retained the existing RWR priority-diamond behavior. HARM labels are cached, and this revision does not increase radar scanning or data-update rates.
+
+## Retained from 1.4.6
 
 - Added cockpit SHOOT cues for AIM-120B and AIM-7 using the upgraded radar and a fresh, target-matched range solution. Interlock remains OUT and is not a cue condition.
 - Removed the 7M / 120B weapon labels beneath the HUD DLZ, retaining its range and time information.
@@ -61,7 +69,7 @@ Laser-guided bombs use a ballistic release solution before laser guidance. Corre
 
 1. Select HUD **A/G**, select **ARM / AGM-88** with the appropriate active station, and use the **RADAR** display source. The RWR must be powered for emitter selection.
 2. Press **NWS** to cycle the displayed emitter targets. Multiple stations may be preselected; the page follows the currently active weapon/station.
-3. The selected target has a box. **IN RNG** above it is the calculated range cue; **H-OFF** below it indicates handoff readiness. The HUD repeats the target cue when the modern HUD is enabled and target data is available.
+3. The selected target has a box and draws over overlapping contacts with a local opaque backing. Other contacts are not hidden. **IN RNG** above it is the calculated range cue; **H-OFF** below it indicates handoff readiness. The HUD repeats the target cue when the modern HUD is enabled and target data is available.
 4. With Master Arm on, use **Bomb Release** to launch. **TV** retains the original Maverick/Pave Spike video pages and controls.
 
 Target-aware features require the relevant DCS export data. Multiplayer server export restrictions can limit them.
@@ -115,15 +123,16 @@ The cue is based on the mod's approximate envelope, not a guarantee of guidance 
 
 Both the linked Saved Games folder and its actual location can now be selected. The installer resolves them to the same directory and locates earlier installation records. Conflicting records are preserved rather than guessed or overwritten.
 
-The 1.4.5 installer can upgrade existing 1.4.4 installations directly. Export.lua recovery recognizes supported formatting changes and equivalent linked paths. Old loaders are removed only when intact installation records prove ownership. Other plugins and comments are preserved; unrecognized hooks are not silently deleted.
+The current installer can upgrade earlier installer-managed installations directly. Export.lua recovery recognizes supported formatting changes and equivalent linked paths. Old loaders are removed only when intact installation records prove ownership. During upgrades, other plugins and comments are preserved; unrecognized hooks are not silently deleted. Explicit **Restore all** follows the original-backup policy below.
 
 Existing installer-managed installations can upgrade by selecting the same folders and choosing **Apply selection**. Version 1.4.4 also checks installed runtime files and repairs missing or changed files instead of treating every repeated installation as already complete. Documented manual Export entries are adopted without adding duplicate loaders; unrelated hooks and restoration backups are preserved.
 
 Exterior-model changes no longer block avionics installation or upgrades.
 Recognized compatible models keep their existing AIM-120B connectors. Unknown
 models are left untouched and use native station connectors; only the optional
-15 cm AIM-120B placement correction is skipped. Restoration also preserves
-later exterior replacements and does not recreate removed legacy LOD files.
+15 cm AIM-120B placement correction is skipped. During upgrades, later exterior
+replacements are preserved and removed legacy LOD files are not recreated.
+Explicit **Restore all** instead restores the original files recorded by the installer.
 No other mod is required.
 
 Offline validation covers clean installation, upgrades from 1.3.4 and the
@@ -153,7 +162,13 @@ Exit DCS. Run the installer and select your DCS World folder and active Saved Ga
 - **HUD improvement + CCIP / CCRP** includes the modern HUD and its ground-attack calculations.
 - **Modern RWR and AGM-88 HARM** are included with every selection.
 
-Changing the selection restores disabled components and installs enabled ones. **Check status** verifies installed files; **Restore all** removes all managed components. Keep the installer-managed backups.
+Changing the selection restores disabled components and installs enabled ones. **Check status** verifies installed files. Keep the installer-managed backups.
+
+**Restore all** returns every installer-managed file to the contents and existence recorded before installation. Original files are copied from verified backups byte-for-byte; installer-added files are removed. This includes recorded input bindings, shared Lua files, shaders, sound resources and modified models. Later changes to these files are saved separately before replacement, with the recovery location shown in the installer output. They are not merged into the active files during explicit restoration.
+
+Unrelated files are preserved. New, unrecorded binding files are translated back to native command IDs rather than deleted. Only recorded installer-created directories are removed, and only when empty. Old installation records cannot prove whether an empty directory already existed. Missing or damaged original backups stop restoration before file changes. Recovery backups remain outside the game directory.
+
+This restores the recorded installation baseline; it is not a DCS repair to the latest game version. Upgrade installation remains separate and preserves supported unrelated edits.
 
 The modern HUD without the radar upgrade retains flight and ground-attack features, but does not display upgraded-radar air-to-air target cues. HARM HUD cues require the HUD option; HARM screen and weapon support remain included.
 
@@ -171,10 +186,10 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-For 1.4.6, 73 logic/initialization checks and 25 isolated installation checks passed, including all four component combinations, upgrade, linked-path restoration and preservation of unrelated Export.lua content. Lua syntax, embedded payload hashes and privacy checks passed. Actual game files were not changed by these tests.
+For 1.4.7, 31 isolated installation checks passed, covering upgrades, all four component combinations, linked paths, exact restoration of all recorded files, edited bindings, missing originals and directory cleanup. Separate binary-restoration and damaged-backup safeguards passed. HARM identifier, selection, overlay-order, Lua syntax, embedded-payload hash and privacy checks passed. These tests did not modify the live game installation.
 
-The AIM-120 cockpit lamp was confirmed working in game by the user. AIM-7 lamp confirmation remains pending. The deferred model loading reduces initialization work, but no F-4 mission-loading improvement has been measured for this release; offline checks do not establish multiplayer guidance behavior.
+The AIM-120 cockpit lamp was previously confirmed working in game. AIM-7 lamp and the new HARM overlay still require in-game confirmation. No mission-loading or frame-rate improvement is claimed for this revision; offline checks do not establish multiplayer guidance behavior.
 
-The EXE uses the standard Microsoft C# compiler without executable packing or code obfuscation. A local Windows Defender scan found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
+The EXE uses the standard Microsoft C# compiler without executable packing or code obfuscation. A local Windows Defender scan of this exact EXE found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
