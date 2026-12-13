@@ -1,4 +1,4 @@
-F4E Modern Avionics 1.4.7 - Manual Installation
+F4E Modern Avionics 1.4.8 - Manual Installation
 ================================================
 For a clean Heatblur F-4E installation. Reference build: DCS 2.9.33.31054.1.
 Use File Explorer, a text editor, and a local browser. The model patcher runs
@@ -63,7 +63,14 @@ search cues are hidden during STT, with radar power off, or if the native
 read interface is unavailable. An elevation beyond the scale pins the cue
 to the corresponding endpoint; actual-angle numbers are not displayed.
 The read-only adapter adds no scanning, background process, or network link.
-The radar display, elevation controls and ramp-start behavior were confirmed in local in-game testing.
+The radar display, elevation controls and ramp-start behavior were confirmed in earlier local game tests. The 1.4.8 filtering and display changes have passed offline checks; new in-game confirmation is pending.
+
+1.4.8 HARM DISPLAY UPDATE
+Known aircraft, helicopter and weapon sources are excluded from the HARM page
+and NWS selection. Ground, naval and unknown-category emitter contacts remain
+visible and selectable. Eligible emitter memory is retained after transmission
+stops. The RWR is unchanged. This update also prevents the radar search foreground
+from overlapping the HARM page and simplifies static grid drawing.
 
 1.4.7 MANUAL REGISTRATION CORRECTION
 Earlier manual packages used require('lfs') while registering the aircraft.
@@ -71,7 +78,9 @@ That API is unavailable in the aircraft database environment. The error
 "attempt to call global 'require' (a nil value)" can prevent F-4 registration,
 followed by "unit F-4E-45MC not found". The installer is unaffected by this fix.
 
-If updating an otherwise complete manual installation:
+The following targeted steps apply to the earlier 1.4.7 registration correction only; they do not install the 1.4.8 runtime changes. For a complete 1.4.8 installation, use the numbered instructions below.
+
+If applying only the earlier registration correction to an otherwise complete manual installation:
 - Close DCS and back up your current F-4E.lua and any existing store configuration.
 - Copy this package's DCS/CoreMods/aircraft/F-4E/Entry/F4ModernAvionics folder
   into the corresponding DCS installation folder.
@@ -144,7 +153,7 @@ also rebind the affected controls in DCS. Empty profiles skip this step.
 
 8. TEST AND RESTORE
 Start DCS and enter the F-4E. Check radar, HUD, RWR and controls. The manual
-package was checked offline against the supported files. AGM-88 release was confirmed in local DCS tests with both an empty selection
+package was checked offline against the supported files. AGM-88 release in earlier versions was confirmed in local DCS tests with both an empty selection
 and a selected target. Multiplayer behavior has not been verified in this release.
 
 To uninstall, exit DCS. Restore the backed-up models, DSCG.fxo and game Lua

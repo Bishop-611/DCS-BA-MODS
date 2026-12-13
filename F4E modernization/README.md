@@ -2,16 +2,23 @@
 
 [All projects](../README.md)
 
-**Current version: 1.4.7** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
+**Current version: 1.4.8** for the Heatblur F-4E. Reference build: **DCS 2.9.33.31054.1**.
 
-- [Windows installer](F4E-Modern-Avionics-1.4.7.exe)
-- [Pure manual ZIP](F4E-Modern-Avionics-1.4.7-Pure-Manual.zip)
+- [Windows installer](F4E-Modern-Avionics-1.4.8.exe)
+- [Pure manual ZIP](F4E-Modern-Avionics-1.4.8-Pure-Manual.zip)
 - [Manual installation guide](MANUAL-INSTALLATION.txt)
-- [SHA-256 checksums](SHA256-1.4.7.txt)
+- [SHA-256 checksums](SHA256-1.4.8.txt)
 
-## Changes in 1.4.7
+## Changes in 1.4.8
 
-- Corrected the manual package aircraft-registration loader: it no longer calls unavailable `require` / `lfs` APIs. Existing manual users can apply the targeted update in the [manual guide](MANUAL-INSTALLATION.txt); the EXE is unchanged.
+- Excluded known aircraft, helicopter and weapon sources from the HARM display and NWS selection. Ground, naval and unknown-category emitter contacts remain visible and selectable.
+- Retained eligible emitter memory when transmission stops. RWR display and reception are unchanged.
+- Prevented the radar search foreground and cursor from overlapping the HARM page during page transitions.
+- Simplified static radar-grid drawing without changing symbol positions, text size, update rates or brightness controls. Filtering reuses the existing object lookup and adds no world scan.
+
+## Retained from 1.4.7
+
+- Corrected the manual package aircraft-registration loader: it no longer calls unavailable `require` / `lfs` APIs. Existing manual users can apply the targeted update in the [manual guide](MANUAL-INSTALLATION.txt); the 1.4.7 EXE did not require that correction.
 - Matched HARM emitter identifiers to the RWR, including SA-22.
 - Improved selected HARM readability with a local opaque backing behind the identifier, box and status cues. Overlapping contacts remain rendered and available for NWS cycling.
 - Made **Restore all** restore every installer-managed file to its verified pre-install contents and existence, including recorded bindings, Export.lua and modified binary files. Later edits are backed up separately before replacement.
@@ -69,8 +76,8 @@ Laser-guided bombs use a ballistic release solution before laser guidance. Corre
 ### AGM-88 HARM
 
 1. Select HUD **A/G**, select **ARM / AGM-88** with the appropriate active station, and use the **RADAR** display source. The RWR must be powered for emitter selection.
-2. Press **NWS** to cycle the displayed emitter targets. Multiple stations may be preselected; the page follows the currently active weapon/station.
-3. The selected target has a box and draws over overlapping contacts with a local opaque backing. Other contacts are not hidden. **IN RNG** above it is the calculated range cue; **H-OFF** below it indicates handoff readiness. The HUD repeats the target cue when the modern HUD is enabled and target data is available.
+2. Press **NWS** to cycle the displayed emitter targets. Known aircraft, helicopter and weapon sources are excluded; unknown-category contacts remain selectable. Multiple stations may be preselected; the page follows the currently active weapon/station.
+3. The selected target has a box and draws over overlapping contacts with a local opaque backing. Other eligible contacts are not hidden. **IN RNG** above it is the calculated range cue; **H-OFF** below it indicates handoff readiness. The HUD repeats the target cue when the modern HUD is enabled and target data is available.
 4. With Master Arm on, use **Bomb Release** to launch. **TV** retains the original Maverick/Pave Spike video pages and controls.
 
 Target-aware features require the relevant DCS export data. Multiplayer server export restrictions can limit them.
@@ -187,12 +194,14 @@ The original HUD glass limits the visible flight-path direction. **ON SPEED** ap
 
 ## Validation
 
-The revised manual ZIP reproduces the reported `require`-nil failure with the previous loader and passes registration tests with both `require` and `lfs` absent, using either model-connector setting. All 119 packaged Lua files pass syntax checks. This correction has not yet been confirmed in game.
+For 1.4.8, 15 export-classification cases cover ground, naval, airborne, weapon, unknown and malformed-category data. Offline checks verify that displayed contacts, NWS cycling and handoff use the same filter, while eligible emitter memory remains available after transmission stops. The existing RWR identifier and selected-contact overlay checks pass.
 
-For 1.4.7, 31 isolated installation checks passed, covering upgrades, all four component combinations, linked paths, exact restoration of all recorded files, edited bindings, missing originals and directory cleanup. Separate binary-restoration and damaged-backup safeguards passed. HARM identifier, selection, overlay-order, Lua syntax, embedded-payload hash and privacy checks passed. These tests did not modify the live game installation.
+Radar foreground visibility was checked through 56 transition states across four aspect ratios. Static grid batching retains the same geometry, text, transforms and brightness behavior while reducing the combined radar/cursor display from 133 to 117 elements.
 
-The AIM-120 cockpit lamp was previously confirmed working in game. AIM-7 lamp and the new HARM overlay still require in-game confirmation. No mission-loading or frame-rate improvement is claimed for this revision; offline checks do not establish multiplayer guidance behavior.
+All 119 manual-package Lua files pass syntax checks. Aircraft registration passes with `require` and `lfs` absent, using either supported model-connector setting. Package manifest, embedded-payload hash and privacy checks pass. Installer logic is unchanged from 1.4.7; its earlier installation and restoration checks remain documented in project history.
 
-The EXE uses the standard Microsoft C# compiler without executable packing or code obfuscation. A local Windows Defender scan of this exact EXE found no detections. The installer is unsigned, and other antivirus engines may still flag it. It does not disable antivirus protection or add exclusions.
+The 1.4.8 changes have not yet been confirmed in game. No mission-loading or frame-rate improvement is claimed from offline checks, and those checks do not establish multiplayer guidance behavior.
+
+The EXE uses the standard Microsoft C# compiler without executable packing or code obfuscation. It is unsigned, and antivirus software may still flag it. It does not disable antivirus protection or add exclusions.
 
 [Report an issue](https://github.com/Bishop-611/DCS-BA-MODS/issues) · [License](../LICENSE)
